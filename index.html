@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chow Math — How much should your dog actually eat?</title>
+<meta name="description" content="Vet-based calorie math for your dog: daily cups, treat budget, water, and monthly food cost in one clean, printable plan.">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#fff8ec;color:#2b2118}
+header{background:linear-gradient(135deg,#3a2410,#7a4a12 55%,#c98a1e);color:#fff;padding:28px 18px 22px;text-align:center}
+header h1{margin:0;font-size:clamp(30px,6vw,48px);letter-spacing:-.5px}header p{opacity:.92;max-width:640px;margin:10px auto 0;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;padding:18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{background:#fff;border:1px solid #ecd9b0;border-radius:16px;padding:18px;box-shadow:0 4px 18px rgba(90,55,0,.07)}
+label{display:block;font-weight:700;font-size:13px;margin:14px 0 6px;text-transform:uppercase;letter-spacing:.04em;color:#7a4a12}
+input,select{width:100%;padding:12px;border:1px solid #d9c08a;border-radius:10px;font-size:16px;background:#fffdf7}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.big{font-size:34px;font-weight:900;line-height:1}.muted{color:#6b5a44;line-height:1.55}
+.stat{display:flex;justify-content:space-between;border-bottom:1px dashed #e6d3a3;padding:10px 0}.stat b{font-size:18px}
+button,.banana{display:inline-block;border:0;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer;text-decoration:none}
+.primary{background:#2b2118;color:#fff;width:100%;font-size:16px}.secondary{background:#ffe9b8;color:#2b2118}
+.banana{background:#ffd23f;color:#2b2118;margin:4px}.banana:hover{transform:rotate(-2deg) scale(1.03)}
+.tip{background:#fff3cf;border:1px solid #f0d48a;border-radius:16px;padding:18px;text-align:center;margin-top:16px}
+.door{background:#eef7ee;border:1px solid #bcd8bc}.warn{background:#fff1f1;border:1px solid #efc2c2;border-radius:12px;padding:12px;font-size:14px;line-height:1.5}
+#printSheet{white-space:pre-wrap;background:#fffdf7;border:1px solid #e6d3a3;border-radius:12px;padding:14px;font-size:14px;line-height:1.6;min-height:120px}
+.pill{display:inline-block;background:#ffe9b8;border-radius:999px;padding:4px 10px;font-weight:700;font-size:12px;margin:2px}
+footer{text-align:center;padding:24px;color:#6b5a44;font-size:13px}
+</style></head><body>
+<header><h1>🥣 Chow Math</h1><p>The bag's feeding chart is a guess for an average dog that doesn't exist. Put in <b>your</b> dog — weight, age, energy, and the food you actually buy — and get real portions, a treat budget, water, and what it costs a month.</p></header>
+<div class="wrap">
+<div style="text-align:center;margin-bottom:14px"><button class="secondary" id="exampleBtn">Try it with Biscuit, a 42 lb adult →</button></div>
+<div class="grid">
+<section class="card"><h2 style="margin-top:0">Your dog</h2>
+<label>Dog's name</label><input id="name" placeholder="e.g. Biscuit">
+<div class="row"><div><label>Weight (lb)</label><input id="weight" type="number" min="2" max="200" value="42"></div>
+<div><label>Life stage</label><select id="stage"><option value="puppy">Puppy (under 1 yr)</option><option value="adult" selected>Adult, neutered/spayed</option><option value="intact">Adult, intact</option><option value="senior">Senior (7+)</option><option value="weightloss">Needs to lose weight</option></select></div></div>
+<label>Activity</label><select id="activity"><option value="0.9">Couch champion — short walks</option><option value="1" selected>Normal — daily walks & play</option><option value="1.2">Athlete — runs, hikes, works hard</option></select>
+<label>Body condition</label><select id="bcs"><option value="ideal" selected>Ideal — ribs felt, not seen</option><option value="thin">A bit thin — ribs visible</option><option value="heavy">A bit heavy — ribs hard to feel</option></select>
+<h2>Your food</h2>
+<div class="row"><div><label>Calories per cup (bag label)</label><input id="kcalCup" type="number" value="350"></div>
+<div><label>Meals per day</label><select id="meals"><option>1</option><option selected>2</option><option>3</option></select></div></div>
+<div class="row"><div><label>Bag size (lb)</label><input id="bagLb" type="number" value="15"></div>
+<div><label>Bag price ($)</label><input id="bagPrice" type="number" value="55"></div></div>
+<div class="row"><div><label>Treat calories each</label><input id="treatKcal" type="number" value="25"></div>
+<div><label>Water note</label><select id="heat"><option value="1" selected>Normal weather</option><option value="1.5">Hot / Phoenix summer</option></select></div></div>
+<button class="primary" id="calcBtn" style="margin-top:18px">Calculate my dog's chow →</button>
+<p class="muted" style="font-size:13px">Math used: RER = 70 × (weight in kg)<sup>0.75</sup>, then a life-stage multiplier (DER) — the same starting point vets use. It's a starting point, not a diagnosis. Weigh monthly and adjust ±10% if the ribs tell a different story.</p>
+</section>
+<section class="card"><h2 style="margin-top:0">The answer</h2>
+<div class="big" id="cupsOut">— cups / day</div><p class="muted" id="perMealOut">Enter your dog and hit calculate.</p>
+<div class="stat"><span>Daily calories (DER)</span><b id="derOut">—</b></div>
+<div class="stat"><span>Resting calories (RER)</span><b id="rerOut">—</b></div>
+<div class="stat"><span>Treat budget (max 10% of day)</span><b id="treatOut">—</b></div>
+<div class="stat"><span>Food left after treats</span><b id="foodAfterOut">—</b></div>
+<div class="stat"><span>Water per day</span><b id="waterOut">—</b></div>
+<div class="stat"><span>Bag lasts</span><b id="bagOut">—</b></div>
+<div class="stat"><span>Food cost</span><b id="costOut">—</b></div>
+<div id="verdict" style="margin-top:14px"></div>
+<div class="warn" style="margin-top:14px">⚠️ Puppies, pregnant/nursing dogs, and dogs with medical conditions need a vet's own plan. If your dog gains or loses more than ~5% of body weight in a month, call your vet — don't just keep cutting food.</div>
+</section></div>
+<section class="card" style="margin-top:16px"><h2 style="margin-top:0">Your printable feeding plan</h2><div id="printSheet">Your plan will appear here after you calculate.</div>
+<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><button class="secondary" id="printBtn">🖨️ Print / save plan</button><button class="secondary" id="copyBtn">📋 Copy plan as text</button></div>
+<p><span class="pill">Weigh monthly</span><span class="pill">Treats ≤ 10%</span><span class="pill">Fresh water always</span><span class="pill">Adjust ±10%, then re-weigh</span></p></section>
+<div class="tip"><h3 style="margin-top:0">🍌 Feed KONG a banana</h3><p>Built by Queston + KONG and kept free on purpose — feed KONG a banana if it made your day.</p>
+<a class="banana" href="https://paypal.me/queston/3" target="_blank" rel="noopener">🍌 Banana $3</a><a class="banana" href="https://paypal.me/queston/5" target="_blank" rel="noopener">🍌🍌 Banana Bunch $5</a><a class="banana" href="https://paypal.me/queston/10" target="_blank" rel="noopener">🍌🍌🍌 Banana Feast $10</a></div>
+<div class="card door" style="margin-top:16px;text-align:center"><h3 style="margin-top:0">Need a sitter who'll follow this plan to the gram?</h3><p class="muted">WalkNSit sitters get your pet's exact feeding plan on every booking — no guessing, no free-feeding.</p><a class="banana" style="background:#2e7d32;color:#fff" href="https://walknsit.com" target="_blank" rel="noopener">Visit WalkNSit →</a></div>
+</div><footer>Chow Math • Free, no signup • Made in Phoenix by Queston + KONG</footer>
+<script>
+const $=id=>document.getElementById(id);
+const MULT={puppy:2.0,adult:1.6,intact:1.8,senior:1.4,weightloss:1.0};
+function calc(){
+ const name=($('name').value||'Your dog').trim(), lb=parseFloat($('weight').value)||0;
+ if(lb<2||lb>200){$('verdict').innerHTML='<div class="warn">Please enter a weight between 2 and 200 lb.</div>';return}
+ const kg=lb/2.20462, rer=Math.round(70*Math.pow(kg,0.75));
+ let der=rer*MULT[$('stage').value]*parseFloat($('activity').value);
+ if($('bcs').value==='thin')der*=1.1; if($('bcs').value==='heavy')der*=0.9;
+ der=Math.round(der);
+ const treatBudget=Math.floor(der*0.10), treatKcal=Math.max(1,parseFloat($('treatKcal').value)||25), treats=Math.floor(treatBudget/treatKcal);
+ const foodKcal=der-treats*treatKcal, kcalCup=Math.max(50,parseFloat($('kcalCup').value)||350);
+ const cups=foodKcal/kcalCup, meals=parseInt($('meals').value), perMeal=cups/meals;
+ const waterOz=Math.round(lb*1*parseFloat($('heat').value)); // ~1 oz per lb, scaled for heat
+ const cupsPerLbBag=4, bagCups=(parseFloat($('bagLb').value)||15)*cupsPerLbBag, days=bagCups/Math.max(cups,0.1);
+ const price=parseFloat($('bagPrice').value)||55, monthly=price/Math.max(days,1)*30;
+ $('cupsOut').textContent=cups.toFixed(2).replace(/\.?0+$/,'')+' cups / day';
+ $('perMealOut').textContent=`That's about ${perMeal.toFixed(2)} cups per meal × ${meals} meal${meals>1?'s':''} for ${name}.`;
+ $('derOut').textContent=der+' kcal'; $('rerOut').textContent=rer+' kcal';
+ $('treatOut').textContent=treatBudget+' kcal ('+treats+' treats)';
+ $('foodAfterOut').textContent=foodKcal+' kcal'; $('waterOut').textContent='~'+waterOz+' oz ('+(waterOz/8).toFixed(1)+' cups)';
+ $('bagOut').textContent='~'+Math.round(days)+' days'; $('costOut').textContent='$'+monthly.toFixed(2)+' / month';
+ $('verdict').innerHTML=`<p class="muted"><b>The honest read:</b> most bag charts overfeed a neutered adult by 20–30%. If ${name} is holding ideal condition on less than this, trust the ribs over any calculator — including this one.</p>`;
+ const sheet=`CHOW MATH — FEEDING PLAN FOR ${name.toUpperCase()}\nWeight: ${lb} lb • Stage: ${$('stage').selectedOptions[0].text}\nDaily calories: ${der} kcal (RER ${rer} × life-stage factor)\nFood: ${cups.toFixed(2)} cups/day, split into ${meals} meal(s) of ~${perMeal.toFixed(2)} cups\nTreats: max ${treatBudget} kcal/day (about ${treats} treats at ${treatKcal} kcal each) — treats count, always\nWater: about ${waterOz} oz fresh water daily\nBag: ${$('bagLb').value} lb bag lasts ~${Math.round(days)} days • Cost ~$${monthly.toFixed(2)}/month\nRule: weigh monthly. Ribs harder to feel? Cut 10%. Ribs showing? Add 10%. Re-check in 4 weeks.`;
+ $('printSheet').textContent=sheet; try{localStorage.setItem('chowMathV1',sheet)}catch(e){}
+}
+$('calcBtn').addEventListener('click',calc);
+$('exampleBtn').addEventListener('click',()=>{$('name').value='Biscuit';$('weight').value=42;$('stage').value='adult';calc();window.scrollTo({top:0,behavior:'smooth'})});
+$('printBtn').addEventListener('click',()=>window.print());
+$('copyBtn').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('printSheet').textContent);$('copyBtn').textContent='✓ Copied'}catch(e){$('copyBtn').textContent='Select the plan text to copy'}});
+calc();
+</script></body></html>
